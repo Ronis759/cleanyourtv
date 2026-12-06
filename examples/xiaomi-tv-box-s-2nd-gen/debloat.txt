@@ -1,0 +1,59 @@
+# Xiaomi TV Box S (2nd Gen), codename aquaman / MIBOX4-2, Amlogic S905X4, Android TV 11/14.
+# Unverified starting list for a clean, stock 2nd Gen box: the exact firmware, build and installed
+# package set must be discovered on the real device with tools/tv.py --probe and 'pm list packages'
+# before applying. Packages that are not present are simply skipped by tools/disable.sh.
+# No IP addresses are recorded here on purpose (repo rule): use <tv ip> in every command.
+#
+# Apply:   TV_HOST=<tv ip> tools/disable.sh examples/xiaomi-tv-box-s-2nd-gen/debloat.txt
+# Undo:    TV_HOST=<tv ip> tools/restore.sh examples/xiaomi-tv-box-s-2nd-gen/debloat.txt
+# Everything is DISABLED, not uninstalled. Comment out any line you want to keep.
+#
+# A streaming box: no HDMI-in or tuner, so leave live_tv_package empty in config.xml.
+# Stock launcher: com.google.android.tvlauncher (disabled by launcher/build-and-install.sh
+# after the new launcher answers HOME).
+#
+# Before using this list:
+# - Developer options: turn on USB / network ADB for the session, and turn it OFF again afterwards.
+# - Check that the port is closed with tools/adb-closed.py <tv ip> before you finish.
+# - Leave factory/test packages alone; do not launch them, even read-only.
+
+# Xiaomi + Google telemetry and attribution
+com.miui.tv.analytics
+com.xiaomi.statistic
+com.google.android.feedback
+com.google.android.partnersetup
+
+# Privacy Sandbox ad APIs, on-device personalisation and federated learning
+com.android.adservices.api
+com.android.ondevicepersonalization.services
+com.android.federatedcompute.services
+
+# PatchWall, content rows, promos, auto-installs
+com.mitv.tvhome.atv
+com.mitv.tvhome.michannel
+com.mitv.tvhome.mitvplus
+com.xm.webcontent
+android.autoinstalls.config.soc.amlogic
+android.autoinstalls.config.xiaomi.mibox3
+android.autoinstalls.config.xioami.mibox3   # misspelled duplicate present on some firmware (sic, "xioami")
+
+# Xiaomi update service (re-enable to check for firmware updates)
+com.xiaomi.mitv.updateservice
+
+# Preloaded apps
+com.google.android.youtube.tvmusic
+com.google.android.play.games
+com.google.android.marvin.talkback
+com.xiaomi.mimusic2
+com.android.printspooler
+com.google.android.backdrop                # Ambient Mode screensaver; replace with the launcher's Clock
+
+# Personal choice: voice assistant, casting, phone remote, Live Channels.
+# Uncomment only what you do not use (the mic / cast / phone remote stop working).
+# com.google.android.katniss
+# com.google.android.apps.mediashell
+# com.google.android.tv.remote.service
+# com.google.android.tv
+
+# Stock Android TV launcher, replaced by launcher/ (build-and-install.sh disables it after Home moves)
+# com.google.android.tvlauncher

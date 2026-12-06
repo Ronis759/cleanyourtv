@@ -1,0 +1,6 @@
+{
+  "tv": "Xiaomi TV Box S (2nd Gen), Amlogic streaming box",
+  "os": "Android TV 11/14",
+  "brand": "Xiaomi",
+  "notes": "Unverified starting list for a clean stock box: Xiaomi telemetry, PatchWall, ad APIs, auto-installs; voice, casting and phone remote are commented out as owner's choice; see [README.md](README.md)"
+}

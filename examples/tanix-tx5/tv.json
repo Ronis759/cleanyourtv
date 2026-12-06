@@ -1,0 +1,6 @@
+{
+  "tv": "Tanix TX5 (Amlogic S905X family), streaming box",
+  "os": "Android TV",
+  "brand": "Tanix",
+  "notes": "Unverified starting list for a clean stock box: Google telemetry, ad APIs, auto-installs; voice, casting and phone remote commented out as owner's choice; two units in one home (kitchen, bedroom) share this list; [README.md](README.md)"
+}

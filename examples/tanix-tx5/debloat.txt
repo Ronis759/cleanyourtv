@@ -1,0 +1,57 @@
+# Tanix TX5 (Amlogic S905X family), Android TV streaming box.
+# Unverified starting list for a clean, stock TX5 box: the exact firmware, build and installed
+# package set must be discovered on the real device with tools/tv.py --probe and 'pm list packages'
+# before applying. Packages that are not present are simply skipped by tools/disable.sh.
+# No IP addresses are recorded here on purpose (repo rule): use <tv ip> in every command.
+#
+# Apply:   TV_HOST=<tv ip> tools/disable.sh examples/tanix-tx5/debloat.txt
+# Undo:    TV_HOST=<tv ip> tools/restore.sh examples/tanix-tx5/debloat.txt
+# Everything is DISABLED, not uninstalled. Comment out any line you want to keep.
+#
+# A streaming box: no HDMI-in or tuner, so leave live_tv_package empty in config.xml.
+# Stock launcher is usually com.google.android.tvlauncher (or a vendor launcher on some builds):
+# check with 'dumpsys activity activities | grep mFocusedApp' before disabling anything.
+#
+# Before using this list:
+# - Developer options: turn on USB / network ADB for the session, and turn it OFF again afterwards.
+# - Check that the port is closed with tools/adb-closed.py <tv ip> before you finish.
+# - Leave factory/test packages alone; do not launch them, even read-only.
+# - Never disable com.droidlogic* (Amlogic system services, Bluetooth and HDMI-CEC).
+
+# Google telemetry, feedback and ad APIs
+com.google.android.feedback
+com.google.android.partnersetup
+com.android.tv.feedbackconsent
+com.android.adservices.api
+com.android.ondevicepersonalization.services
+com.android.federatedcompute.services
+
+# Health Connect, contacts and calendar sync: unused on a streaming box
+com.android.healthconnect.controller
+com.android.providers.contacts
+com.google.android.syncadapters.calendar
+
+# Auto-install of partner apps
+android.autoinstalls.config.soc.amlogic
+
+# Preloaded apps nobody asked for
+com.google.android.play.games
+com.google.android.marvin.talkback
+com.android.printspooler
+com.google.android.backdrop                # Ambient Mode screensaver; replace with the launcher's Clock
+
+# Personal choice: voice assistant, casting, phone remote, Live Channels.
+# Uncomment only what you do not use (the mic / cast / phone remote stop working).
+# com.google.android.katniss
+# com.google.android.apps.mediashell
+# com.google.android.tv.remote.service
+# com.google.android.tv
+
+# Vendor bloat, if present (check 'pm list packages' first): cleaners, promos, app stores.
+# Uncomment the lines that exist on your box after inspecting them with 'dumpsys package <name>'.
+# com.tanix.cleaner
+# com.tanix.market
+# com.xiaomi.floatingframe
+
+# Stock Android TV launcher, replaced by launcher/ (build-and-install.sh disables it after Home moves)
+# com.google.android.tvlauncher
